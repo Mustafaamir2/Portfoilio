@@ -2812,6 +2812,8 @@ a.project-media:focus-visible img {
 .editing-badge svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .editing-badge-cut { background: linear-gradient(135deg, #6C4AB6, #B89CFF); }
 .editing-badge-motion { background: linear-gradient(135deg, #8A6AD0, #E58BD6); }
+.editing-badge-ai { background: linear-gradient(135deg, #5B7BEA, #B89CFF); }
+.editing-badge-film { background: linear-gradient(135deg, #462F80, #C66BD6); }
 
 .reel-grid {
   display: grid;

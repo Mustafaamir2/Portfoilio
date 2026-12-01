@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FBFAFF" />
+<title>Cutline — the video editor that edits with you · Mustafa Creates</title>
+<meta name="description" content="Cutline is a timeline video editor with a free, built-in AI agent: talk to it, and it cuts retakes, adds captions, matched B-roll, music and transitions, then hands off to Premiere Pro." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Cutline — the video editor that edits with you" />
+<meta property="og:description" content="A free AI video editor by Mustafa Creates: one-click edits, voice commands, Premiere/CapCut-style tools and Premiere XML export." />
+<meta property="og:image" content="assets/cutline-hero.jpg" />
+<link rel="icon" href="assets/logo.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --lav-50: #FBFAFF; --lav-100: #F4F0FF; --lav-200: #EAE2FF; --lav-300: #C8B6FF; --lav-400: #B89CFF;
+    --violet: #6C4AB6; --violet-deep: #462F80; --ink: #1B1436; --ink-soft: #4A4266;
+    --glass: rgba(255,255,255,.58); --glass-strong: rgba(255,255,255,.78); --edge: rgba(108,74,182,.14);
+    --shadow-sm: 0 8px 24px -14px rgba(70,47,128,.35); --shadow-md: 0 24px 60px -32px rgba(70,47,128,.45); --shadow-lg: 0 46px 120px -50px rgba(70,47,128,.55);
+    --holo-text: linear-gradient(115deg, #6C4AB6 0%, #B89CFF 24%, #8A6AD0 42%, #C8B6FF 58%, #6C4AB6 78%, #9A7FE0 100%);
+    --grad: linear-gradient(135deg, #6C4AB6, #B89CFF);
+    --display: "Space Grotesk", "Inter", system-ui, sans-serif; --body: "Inter", system-ui, sans-serif; --accent: "Instrument Serif", Georgia, serif;
+    --gutter: clamp(1rem, 4vw, 4.5rem); --radius: 22px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { margin: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--body); color: var(--ink); background: var(--lav-50); line-height: 1.6; overflow-x: hidden; }
+  body::before { content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+    background: radial-gradient(40vmax 40vmax at 12% 8%, rgba(200,182,255,.55), transparent 60%),
+                radial-gradient(36vmax 36vmax at 88% 20%, rgba(255,214,235,.45), transparent 60%),
+                radial-gradient(44vmax 44vmax at 60% 90%, rgba(217,240,255,.55), transparent 60%); }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(1240px, 100% - var(--gutter) * 2); margin-inline: auto; }
+  .glass { background: var(--glass); border: 1px solid rgba(255,255,255,.8); box-shadow: var(--shadow-sm); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+
+  /* top bar */
+  .top { position: sticky; top: 12px; z-index: 20; margin-top: 12px; }
+  .top .bar { display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--display); font-weight: 600; }
+  .brand img { width: 30px; height: 30px; border-radius: 8px; }
+  .brand em { font-family: var(--accent); font-style: italic; font-weight: 400; color: var(--violet); }
+  .spacer { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: .72rem 1.25rem; border-radius: 999px; font-family: var(--display); font-weight: 600;
+         font-size: .95rem; text-decoration: none; border: 1px solid var(--edge); background: var(--glass-strong); transition: transform .25s ease, box-shadow .25s ease; white-space: nowrap; }
+  .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+  .btn.primary { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 14px 30px -14px rgba(108,74,182,.75); }
+  .btn.small { padding: .5rem .95rem; font-size: .85rem; }
+  .btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+  /* hero */
+  .hero { padding: clamp(3rem, 8vw, 6rem) 0 2rem; text-align: center; }
+  .eyebrow { display: inline-flex; gap: 8px; align-items: center; padding: .35rem .9rem; border-radius: 999px; font-size: .82rem; color: var(--ink-soft); }
+  .eyebrow b { color: var(--violet); }
+  h1 { font-family: var(--display); font-weight: 700; letter-spacing: -.04em; line-height: .95; font-size: clamp(3.2rem, 1.6rem + 7vw, 7.4rem); margin-top: 1.1rem; }
+  h1 .holo { background: var(--holo-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tagline { font-family: var(--display); font-size: clamp(1.35rem, 1rem + 1.6vw, 2.4rem); font-weight: 500; letter-spacing: -.02em; margin-top: .8rem; }
+  .tagline em { font-family: var(--accent); font-weight: 400; color: var(--violet); }
+  .lead { max-width: 680px; margin: 1.1rem auto 0; color: var(--ink-soft); font-size: clamp(1rem, .95rem + .3vw, 1.15rem); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1.8rem; }
+  .shot { margin-top: clamp(2.2rem, 5vw, 3.6rem); border-radius: calc(var(--radius) + 8px); padding: 10px; box-shadow: var(--shadow-lg); }
+  .shot img { border-radius: var(--radius); width: 100%; height: auto; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 1.4rem; }
+  .stat { border-radius: 18px; padding: 1rem 1.2rem; text-align: left; }
+  .stat b { display: block; font-family: var(--display); font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); letter-spacing: -.02em;
+            background: var(--holo-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .stat span { font-size: .88rem; color: var(--ink-soft); }
+
+  /* sections */
+  section { padding: clamp(3.5rem, 8vw, 6.5rem) 0 0; }
+  .label { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--violet); font-weight: 600; }
+  h2 { font-family: var(--display); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem); margin-top: .6rem; }
+  h2 em { font-family: var(--accent); font-weight: 400; color: var(--violet); }
+  .sub { color: var(--ink-soft); max-width: 640px; margin-top: .8rem; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 2rem; }
+  .card { border-radius: var(--radius); padding: 1.5rem; transition: transform .3s ease, box-shadow .3s ease; }
+  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .icon { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--grad); color: #fff; font-size: 1.25rem; box-shadow: 0 10px 22px -12px rgba(108,74,182,.8); }
+  .card h3 { font-family: var(--display); font-size: 1.15rem; margin-top: 1rem; letter-spacing: -.01em; }
+  .card p { color: var(--ink-soft); font-size: .95rem; margin-top: .4rem; }
+
+  .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: center; margin-top: 2.5rem; }
+  .split.rev .media { order: 2; }
+  .media { border-radius: calc(var(--radius) + 6px); padding: 8px; box-shadow: var(--shadow-md); }
+  .media img { border-radius: var(--radius); width: 100%; height: auto; }
+  .media.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+  .points { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: .7rem; }
+  .points li { display: flex; gap: .7rem; align-items: flex-start; color: var(--ink-soft); }
+  .points li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%; background: var(--grad); box-shadow: inset 0 0 0 6px rgba(255,255,255,.8), 0 4px 10px -4px rgba(108,74,182,.6); }
+  .points b { color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.2rem; }
+  .chips span { padding: .3rem .75rem; border-radius: 999px; border: 1px solid var(--edge); background: var(--glass-strong); font-size: .82rem; color: var(--ink-soft); }
+
+  .wide { margin-top: 2rem; border-radius: calc(var(--radius) + 6px); padding: 8px; box-shadow: var(--shadow-md); }
+  .wide img { border-radius: var(--radius); width: 100%; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 2rem; counter-reset: s; }
+  .step { border-radius: var(--radius); padding: 1.5rem; position: relative; }
+  .step::before { counter-increment: s; content: "0" counter(s); font-family: var(--display); font-weight: 700; font-size: 2.6rem; letter-spacing: -.04em;
+    background: var(--holo-text); -webkit-background-clip: text; background-clip: text; color: transparent; display: block; line-height: 1; }
+  .step h3 { font-family: var(--display); font-size: 1.1rem; margin-top: .8rem; }
+  .step p { color: var(--ink-soft); font-size: .95rem; margin-top: .35rem; }
+
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 2rem; }
+  .facts div { border-radius: 18px; padding: 1.2rem; }
+  .facts dt { font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--violet); font-weight: 600; }
+  .facts dd { margin-top: .35rem; color: var(--ink); font-size: .95rem; }
+
+  .final { margin: clamp(3.5rem, 8vw, 6rem) 0 2rem; border-radius: 34px; padding: clamp(2rem, 5vw, 4rem); text-align: center; position: relative; overflow: hidden; }
+  .final::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(108,74,182,.14), rgba(184,156,255,.22), rgba(255,214,235,.25)); z-index: -1; }
+  .final h2 { margin-top: 0; }
+  footer { text-align: center; color: var(--ink-soft); font-size: .85rem; padding: 1rem 0 2.5rem; }
+  footer a { color: var(--violet); }
+
+  @media (max-width: 960px) {
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .stats, .facts { grid-template-columns: 1fr 1fr; }
+    .split, .split.rev { grid-template-columns: 1fr; }
+    .split.rev .media { order: 0; }
+  }
+  @media (max-width: 600px) {
+    .grid, .steps, .facts { grid-template-columns: 1fr; }
+    .top .bar .hide-sm { display: none; }
+    .ctas .btn { flex: 1 1 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <div class="bar glass">
+    <a class="brand" href="/#work" aria-label="Back to Mustafa Creates portfolio">
+      <img src="assets/logo.png" alt="" width="30" height="30" /> Mustafa <em>Creates</em>
+    </a>
+    <span class="spacer"></span>
+    <a class="btn small hide-sm" href="/#work">← All work</a>
+    <a class="btn small primary" href="https://cutline-rosy.vercel.app/app/" target="_blank" rel="noopener">Try Cutline free</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="title">
+    <p class="eyebrow glass"><b>Product</b> · AI video editor · 2026</p>
+    <h1 id="title"><span class="holo">Cutline</span></h1>
+    <p class="tagline">The video editor that edits <em>with</em> you.</p>
+    <p class="lead">A timeline editor with a free AI agent built in. Drop in raw footage, say what you want, and it cuts the retakes, adds captions, matched B-roll, music and smooth transitions, live on the timeline while you keep full manual control.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://cutline-rosy.vercel.app/app/" target="_blank" rel="noopener">Open the web editor
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>
+      <a class="btn" href="https://cutline-rosy.vercel.app/" target="_blank" rel="noopener">Download for Windows</a>
+    </div>
+    <figure class="shot glass">
+      <img src="assets/cutline-hero.jpg" width="1800" height="1125" alt="The Cutline editor: the AI agent chat on the left, a 9:16 video with a hook title in the middle, and the multi-track timeline with captions and B-roll below" />
+    </figure>
+    <div class="stats">
+      <div class="stat glass"><b>1 click</b><span>raw footage to finished edit</span></div>
+      <div class="stat glass"><b>0 credits</b><span>free AI brain, your choice</span></div>
+      <div class="stat glass"><b>🎤 Voice</b><span>talk to it like an editor</span></div>
+      <div class="stat glass"><b>XML</b><span>hand-off to Premiere Pro</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <p class="label">What it does</p>
+    <h2 id="features">An editor and an <em>editing partner</em>, in one window.</h2>
+    <p class="sub">Built from the way I edit UGC ads, talking heads and documentaries every day, then turned into a tool anyone can use.</p>
+    <div class="grid">
+      <article class="card glass"><span class="icon" aria-hidden="true">✨</span><h3>One-click edit</h3><p>Transcribes on your PC, keeps the last clean take of every line, removes pauses, adds captions, a hook title, B-roll and music.</p></article>
+      <article class="card glass"><span class="icon" aria-hidden="true">🎤</span><h3>Talk to it</h3><p>“Make the captions yellow”, “2x speed here”, “add a dissolve on every cut”. Type or speak in English or Urdu; it answers back.</p></article>
+      <article class="card glass"><span class="icon" aria-hidden="true">🎬</span><h3>B-roll that matches</h3><p>Every B-roll shot is picked for the exact line being said, from your own clips or free stock footage. Nothing random.</p></article>
+      <article class="card glass"><span class="icon" aria-hidden="true">✂</span><h3>Pro manual tools</h3><p>Razor, ripple trim, in/out and extract, speed, freeze frames, transitions, color looks, crop, flip, keyframes and animations.</p></article>
+      <article class="card glass"><span class="icon" aria-hidden="true">🆓</span><h3>Free AI, your pick</h3><p>Runs on Google Gemini, Groq, OpenRouter or fully offline with Ollama. No subscription, no credits, keys stay on your PC.</p></article>
+      <article class="card glass"><span class="icon" aria-hidden="true">⇄</span><h3>Premiere Pro hand-off</h3><p>Exports MP4 plus a Premiere XML timeline and SRT captions, so a project can move straight into a pro finishing pipeline.</p></article>
+    </div>
+  </section>
+
+  <section aria-labelledby="agent">
+    <div class="split">
+      <figure class="media pair glass">
+        <img src="assets/cutline-agent.jpg" width="495" height="974" alt="The Cutline Agent panel: step-by-step edit log, a chat reply and suggested next commands" loading="lazy" />
+        <img src="assets/cutline-preview.jpg" width="488" height="869" alt="The 9:16 preview with the hook title the agent wrote" loading="lazy" />
+      </figure>
+      <div>
+        <p class="label">The agent</p>
+        <h2 id="agent">It explains every cut, then <em>asks</em> what's next.</h2>
+        <ul class="points">
+          <li><span><b>Reads the script, not just the waveform.</b> Picks takes by meaning, flags script lines missing from the recording.</span></li>
+          <li><span><b>Remembers the conversation.</b> Suggests the next three moves as one-tap chips.</span></li>
+          <li><span><b>Hands-free talk mode.</b> Keep editing by voice while it speaks its replies.</span></li>
+          <li><span><b>Everything is undoable.</b> Every step lands on the real timeline, Ctrl+Z works on all of it.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="tools">
+    <div class="split rev">
+      <figure class="media glass">
+        <img src="assets/cutline-inspector.jpg" width="450" height="974" alt="Inspector with speed, color and look, crop and flip, animation and transition controls" loading="lazy" style="max-width:360px;margin-inline:auto" />
+      </figure>
+      <div>
+        <p class="label">Manual control</p>
+        <h2 id="tools">Premiere precision, <em>CapCut</em> speed.</h2>
+        <p class="sub">The AI never locks you out. Every clip has a full inspector and the timeline has the shortcuts editors already know.</p>
+        <div class="chips">
+          <span>Razor (B)</span><span>Ripple trim (Q / W)</span><span>Mark in/out · Extract</span><span>Speed 0.25–4×</span><span>Freeze frame</span>
+          <span>8 transitions</span><span>11 color looks</span><span>In / out animations</span><span>Crop &amp; flip</span><span>Blurred background fill</span>
+          <span>Keyframes</span><span>Sequences</span><span>Copy / paste attributes</span><span>Voiceover recording</span>
+        </div>
+      </div>
+    </div>
+    <figure class="wide glass">
+      <img src="assets/cutline-timeline.jpg" width="2400" height="450" alt="The Cutline timeline with titles, captions, B-roll and music tracks and the Pro tools toolbar" loading="lazy" />
+    </figure>
+  </section>
+
+  <section aria-labelledby="how">
+    <p class="label">How it works</p>
+    <h2 id="how">Three steps to a <em>finished</em> cut.</h2>
+    <div class="steps">
+      <div class="step glass"><h3>Drop in your footage</h3><p>Import the raw take (and the script, if you have one). Pick a style: UGC ad, talking head, podcast or vlog, and a format like 9:16.</p></div>
+      <div class="step glass"><h3>Press “Edit my video”</h3><p>The agent transcribes, cuts, captions, places B-roll and music, and narrates each step in the chat as it works.</p></div>
+      <div class="step glass"><h3>Refine by voice or hand</h3><p>Tell it what to change, or grab the razor yourself. Export an MP4, or send the XML to Premiere Pro.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="built">
+    <p class="label">Behind it</p>
+    <h2 id="built">Designed and built <em>end to end.</em></h2>
+    <dl class="facts">
+      <div class="glass"><dt>Role</dt><dd>Product design, front-end, AI integration</dd></div>
+      <div class="glass"><dt>Engine</dt><dd>Canvas compositor, Web Audio, real-time export</dd></div>
+      <div class="glass"><dt>AI</dt><dd>On-device Whisper speech-to-text, Gemini / Groq / Ollama</dd></div>
+      <div class="glass"><dt>Platforms</dt><dd>Windows app (no installs) and the web</dd></div>
+    </dl>
+  </section>
+
+  <div class="final glass">
+    <h2>Edit your next video with <em>Cutline.</em></h2>
+    <p class="sub" style="margin-inline:auto">Free to use in your browser. Bring your own free AI key and start talking to your timeline.</p>
+    <div class="ctas">
+      <a class="btn primary" href="https://cutline-rosy.vercel.app/app/" target="_blank" rel="noopener">Try it free</a>
+      <a class="btn" href="/#contact">Work with me</a>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 Mustafa Creates · <a href="/">Back to the portfolio</a></footer>
+</body>
+</html>
