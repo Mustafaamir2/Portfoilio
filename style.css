@@ -2896,3 +2896,13 @@ a.project-media:focus-visible img {
   }
   .reel-card { scroll-snap-align: start; }
 }
+
+/* Cutline product link in the header */
+.nav-link.nav-cutline {
+  background: linear-gradient(115deg, #6C4AB6 0%, #B89CFF 45%, #8A6AD0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600;
+}
+.nav-link.nav-cutline::after {
+  content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 6px; vertical-align: 2px;
+  border-radius: 50%; background: #B89CFF; box-shadow: 0 0 0 3px rgba(184,156,255,.25);
+}
