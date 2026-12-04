@@ -64,6 +64,8 @@
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 1.8rem; }
   .shot { margin-top: clamp(2.2rem, 5vw, 3.6rem); border-radius: calc(var(--radius) + 8px); padding: 10px; box-shadow: var(--shadow-lg); }
   .shot img { border-radius: var(--radius); width: 100%; height: auto; }
+  .shot iframe { border: 0; border-radius: var(--radius); width: 100%; aspect-ratio: 16 / 9; display: block; background: #0f0b1e; }
+  .shot figcaption { padding: .8rem .4rem .4rem; color: var(--ink-soft); font-size: .92rem; text-align: center; }
 
   /* stats */
   .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 1.4rem; }
@@ -159,6 +161,10 @@
     </div>
     <figure class="shot glass">
       <img src="assets/cutline-hero.jpg" width="1800" height="1125" alt="The Cutline editor: the AI agent chat on the left, a 9:16 video with a hook title in the middle, and the multi-track timeline with captions and B-roll below" />
+    </figure>
+    <figure class="shot glass" id="demo">
+      <iframe src="https://drive.google.com/file/d/1bMOG5-t3dDcS0U-9ulGS0jI2-pGoX3SP/preview" title="Cutline demo — 55 seconds" width="1920" height="1080" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+      <figcaption>Watch Cutline edit a video in 55 seconds — cuts, captions, matched B-roll and music, then hands off to Premiere Pro.</figcaption>
     </figure>
     <div class="stats">
       <div class="stat glass"><b>1 click</b><span>raw footage to finished edit</span></div>
