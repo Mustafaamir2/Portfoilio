@@ -1921,43 +1921,48 @@
   strip.addEventListener("touchstart", function () { paused = true; }, { passive: true });
   window.addEventListener("resize", function () { show(index); });
   cards.forEach(function (card) {
-    var btn = card.querySelector(".video-play");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var src = card.getAttribute("data-preview");
-      if (!src) return;
-      playing = true;
-      var frame = document.createElement("iframe");
-      frame.src = src;
-      frame.setAttribute("allow", "autoplay; fullscreen");
-      frame.setAttribute("allowfullscreen", "");
-      frame.setAttribute("title", "Video preview");
-      card.innerHTML = "";
-      card.appendChild(frame);
+    // Whole-card tap opens the video's Behance project in a new tab.
+    // The button click bubbles to the card, so one handler covers both.
+    function openBehance() {
+      var url = card.getAttribute("data-behance");
+      if (!url) return;
+      window.open(url, "_blank", "noopener");
+    }
+    card.setAttribute("tabindex", "0");
+    card.setAttribute("role", "link");
+    card.addEventListener("click", openBehance);
+    card.addEventListener("keydown", function (e) {
+      if (e.target !== card) return;
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      e.preventDefault();
+      openBehance();
     });
   });
   show(0);
   start();
 })();
 
-/* Video editing & motion graphics: each card plays its Drive video
-   in place when the play button is pressed. */
+/* Video editing & motion graphics: each card opens its Behance
+   project in a new tab. Whole-card tap (the play button click
+   bubbles to the card), plus Enter/Space when the card is focused. */
 (function () {
   var cards = document.querySelectorAll(".reel-media");
   cards.forEach(function (media) {
+    function openBehance() {
+      var url = media.getAttribute("data-behance");
+      if (!url) return;
+      window.open(url, "_blank", "noopener");
+    }
+    media.setAttribute("tabindex", "0");
+    media.setAttribute("role", "link");
     var btn = media.querySelector(".reel-play");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var src = media.getAttribute("data-preview");
-      if (!src) return;
-      var frame = document.createElement("iframe");
-      frame.src = src;
-      frame.setAttribute("allow", "autoplay; fullscreen");
-      frame.setAttribute("allowfullscreen", "");
-      frame.setAttribute("title", btn.getAttribute("aria-label") || "Video preview");
-      media.innerHTML = "";
-      media.classList.add("is-playing");
-      media.appendChild(frame);
+    if (btn) media.setAttribute("aria-label", btn.getAttribute("aria-label") || "Watch on Behance");
+    media.addEventListener("click", openBehance);
+    media.addEventListener("keydown", function (e) {
+      if (e.target !== media) return;
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      e.preventDefault();
+      openBehance();
     });
   });
 })();
